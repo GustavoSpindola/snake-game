@@ -49,7 +49,9 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
         setFocusable(true);
 
         restartButton = new JButton("Restart");
-        restartButton.setBounds(boardWidth / 2 - 60, boardHeight / 2 - 60, 60, 60);
+        restartButton.setBounds(boardWidth / 2 - 100, boardHeight / 2 - 30, 200, 60);
+        restartButton.setBackground(Color.black);
+        restartButton.setForeground(Color.green);
         restartButton.setVisible(false);
         restartButton.addActionListener(e -> restartGame());
         add(restartButton);
@@ -58,6 +60,8 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
     }
 
     private void startGame(){
+        restartButton.setVisible(false);
+        gameOver = false;
         snakeHead = new Tile(5, 5);
         snakeBody = new ArrayList<Tile>();
 
@@ -68,13 +72,15 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
         velocityX = 1;
         velocityY = 0;
 
+        if (gameLoop != null) {
+            gameLoop.stop();
+        }
+
         gameLoop = new Timer(100, this);
         gameLoop.start();
     }
 
     private void restartGame() {
-        restartButton.setVisible(false);
-        gameLoop.stop();
         startGame();
     }
 
@@ -110,7 +116,7 @@ public class SnakeGame extends JPanel implements ActionListener, KeyListener {
         g.setFont(new Font("Arial", Font.PLAIN, 16));
         if(gameOver) {
             g.setColor(Color.red);
-            g.drawString("Game Over" + String.valueOf(snakeBody.size()), tileSize - 16, tileSize);
+            g.drawString("Game Over: " + String.valueOf(snakeBody.size()), tileSize - 16, tileSize);
         }
         else{
             g.drawString("Score: " + String.valueOf(snakeBody.size()), tileSize - 16, tileSize);
